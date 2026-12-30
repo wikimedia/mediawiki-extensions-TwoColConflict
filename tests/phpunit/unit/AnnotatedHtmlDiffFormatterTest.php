@@ -2,6 +2,7 @@
 
 namespace TwoColConflict\Tests;
 
+use MediaWiki\Parser\Parser;
 use TwoColConflict\AnnotatedHtmlDiffFormatter;
 
 /**
@@ -515,7 +516,7 @@ TEXT
 	}
 
 	/**
-	 * @see \Parser::pstPass2
+	 * @see Parser::pstPass2
 	 */
 	private function preSaveTransform( string $wikitext ): string {
 		return preg_replace( '/~~~+/', '[[User signature]]', $wikitext );
